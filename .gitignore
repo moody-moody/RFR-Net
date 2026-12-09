@@ -26,10 +26,6 @@ test_snow/
 *.h5
 *.ckpt
 
-# figure
-*.png
-*.jpg
-*.tif
 
 # Logs & Results
 logs/

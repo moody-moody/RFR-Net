@@ -32,46 +32,51 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
 
     # Directories
-    parser.add_argument('--model_name', default='RFR_Full', type=str)
-    parser.add_argument('--data', type=str, default='DenseHaze', choices=['ITS', 'Haze4K', 'NHR', 'GTA5', 'DenseHaze', 'NHHAZE', 'OHAZE'])
-    parser.add_argument('--version', default='base', choices=['base', 'large'], type=str)
+    parser.add_argument('--model_name', default='RFR-Net', type=str)
+    parser.add_argument('--data', type=str, default='ITS', choices=['ITS', 'Haze4k', 'DenseHaze', 'NHHAZE', 'OHAZE'])
+    parser.add_argument('--version', default='base', choices=['base'], type=str)
 
     parser.add_argument('--mode', default='dense', choices=['train', 'dense'], type=str)
-    parser.add_argument('--data_dir', type=str, default=r'D:\projects\PycharmProjects\ConvIR-main\ConvIR-main\DenseHaze')
+    parser.add_argument('--data_dir', type=str, default="")
 
     # Train for its
-    #parser.add_argument('--batch_size', type=int, default=8)
-    #parser.add_argument('--learning_rate', type=float, default=1e-4)
-    #parser.add_argument('--weight_decay', type=float, default=0)
-    #parser.add_argument('--num_epoch', type=int, default=600)
-    #parser.add_argument('--print_freq', type=int, default=100)
-    #parser.add_argument('--num_worker', type=int, default=8)
-    #parser.add_argument('--save_freq', type=int, default=20)
-    #parser.add_argument('--valid_freq', type=int, default=20)
-    #parser.add_argument('--resume', type=str, default='')
-
+    parser.add_argument('--batch_size', type=int, default=4)
+    parser.add_argument('--learning_rate', type=float, default=8e-5)
+    parser.add_argument('--weight_decay', type=float, default=0)
+    parser.add_argument('--num_epoch', type=int, default=700)
+    parser.add_argument('--print_freq', type=int, default=100)
+    parser.add_argument('--num_worker', type=int, default=8)
+    parser.add_argument('--save_freq', type=int, default=20)
+    parser.add_argument('--valid_freq', type=int, default=20)
+    checkpoint_group = parser.add_mutually_exclusive_group()
+    checkpoint_group.add_argument(
+        '--resume', type=str, default='',
+        help='Resume a complete training checkpoint containing model, optimizer and epoch.')
+    checkpoint_group.add_argument(
+        '--pretrained', type=str, default='',
+        help='Fine-tune from a model-only best checkpoint with a fresh optimizer.')
 
     # uncomment for OHAZE
-    parser.add_argument('--batch_size', type=int, default=1)
-    parser.add_argument('--learning_rate', type=float, default=1.5e-4)
-    parser.add_argument('--weight_decay', type=float, default=0)
-    parser.add_argument('--num_epoch', type=int, default=5000)
-    parser.add_argument('--print_freq', type=int, default=20)
-    parser.add_argument('--num_worker', type=int, default=4)
-    parser.add_argument('--save_freq', type=int, default=10)
-    parser.add_argument('--valid_freq', type=int, default=10)
-    parser.add_argument('--resume', type=str, default='')
+    # parser.add_argument('--batch_size', type=int, default=1)
+    # parser.add_argument('--learning_rate', type=float, default=1.5e-4)
+    # parser.add_argument('--weight_decay', type=float, default=0)
+    # parser.add_argument('--num_epoch', type=int, default=5000)
+    # parser.add_argument('--print_freq', type=int, default=20)
+    # parser.add_argument('--num_worker', type=int, default=4)
+    # parser.add_argument('--save_freq', type=int, default=10)
+    # parser.add_argument('--valid_freq', type=int, default=10)
+    # parser.add_argument('--resume', type=str, default='')
 
     # Train for real-hazy
-    #parser.add_argument('--batch_size', type=int, default=1)
-    #parser.add_argument('--learning_rate', type=float, default=2e-4)
-    #parser.add_argument('--weight_decay', type=float, default=0)
-    #parser.add_argument('--num_epoch', type=int, default=5000)
-    #parser.add_argument('--print_freq', type=int, default=20)
-    #parser.add_argument('--num_worker', type=int, default=4)
-    #parser.add_argument('--save_freq', type=int, default=10)
-    #parser.add_argument('--valid_freq', type=int, default=10)
-    #parser.add_argument('--resume', type=str, default='')
+    # parser.add_argument('--batch_size', type=int, default=2)
+    # parser.add_argument('--learning_rate', type=float, default=2e-4)
+    # parser.add_argument('--weight_decay', type=float, default=0)
+    # parser.add_argument('--num_epoch', type=int, default=5000)
+    # parser.add_argument('--print_freq', type=int, default=20)
+    # parser.add_argument('--num_worker', type=int, default=4)
+    # parser.add_argument('--save_freq', type=int, default=10)
+    # parser.add_argument('--valid_freq', type=int, default=10)
+    # parser.add_argument('--resume', type=str, default='')
 
     # Train for Haze4k
     # parser.add_argument('--batch_size', type=int, default=8)
@@ -84,7 +89,7 @@ if __name__ == '__main__':
     # parser.add_argument('--valid_freq', type=int, default=20)
 
     # Test
-    parser.add_argument('--test_model', type=str, default=r'D:\projects\PycharmProjects\ConvIR-main\ConvIR-main\Dehazing\ITS\DenseHaze.pkl')
+    parser.add_argument('--test_model', type=str, default="")
     parser.add_argument('--save_image', type=bool, default=True, choices=[True, False])
 
     args = parser.parse_args()

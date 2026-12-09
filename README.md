@@ -8,7 +8,6 @@ RFR-Net is a PyTorch implementation for image dehazing and desnowing tasks. The 
 - Residual attention blocks for enhanced feature learning
 - Joint spatial and frequency domain loss optimization
 - Support for multiple datasets: ITS, OTS, Haze4K, DenseHaze, NHHAZE, OHAZE, Snow100K, SRRS, CSD
-- Three model scales available: base, large
 - Multi-resolution supervision with skip connections
 
 ## Network Architecture
@@ -103,12 +102,6 @@ python main.py \
   --save_freq 20 \
   --valid_freq 20
 ```
-
-### Model Scales
-
-- `base`: 4 residual blocks per stage (balanced)
-- `large`: 16 residual blocks per stage (high capacity)
-
 ## Testing
 
 ### Dehazing
@@ -157,9 +150,7 @@ This project is licensed under the MIT License. See the LICENSE file for details
 
 ## Results and Notes
 
-- ![RFR-Net在SOTS-Indoor、SOTS-Outdoor、DenseHaze、OHAZE、NHHAZE结果](dehazeResult.png)
-- ![RFR-Net在Haze4K数据集中效果](dehazeResult2.png)
-- 说明：SOTS-Outdoor 的评测是在 `RFR-L (Large)` 模型下进行；其余数据集/结果的评测均使用 `RFR-B (Base)` 模型。
-- ![RFR-Net在CSD、Snow100K、SRRS去雪数据集中效果](desnowResult.png)
+- ![RFR-Net Result on SOTS-Indoor、SOTS-Outdoor、DenseHaze、OHAZE、NHHAZE datasets](dehaze_result.png)
+- ![RFR-Net Result on Haze4K datasets](haze4k.png)
+- ![RFR-Net on CSD、Snow100K、SRRS datasets](desnow_result.png)
 
-**Note:** SOTS-Outdoor was evaluated using the `RFR-L (Large)` model; other evaluations used the `RFR-B (Base)` model.

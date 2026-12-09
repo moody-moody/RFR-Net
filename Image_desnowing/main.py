@@ -33,12 +33,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
 
     # Directories
-    parser.add_argument('--model_name', default='ConvIRSRRS', type=str)
+    parser.add_argument('--model_name', default='RFR-Net', type=str)
     parser.add_argument('--data', type=str, default='SRRS', choices=['CSD', 'SRRS', 'Snow100K'])
 
-    parser.add_argument('--data_dir', type=str, default=r'D:\projects\PycharmProjects\ConvIR-main\ConvIR-main\Image_desnowing\datasets\SRRS')
+    parser.add_argument('--data_dir', type=str, default="")
     parser.add_argument('--mode', default='dense', choices=['dense', 'train'], type=str)
-    parser.add_argument('--version', default='base', choices=['base', 'large'], type=str)
+    parser.add_argument('--version', default='base', choices=['base'], type=str)
 
     # Train
     parser.add_argument('--batch_size', type=int, default=8)
@@ -52,7 +52,7 @@ if __name__ == '__main__':
     parser.add_argument('--resume', type=str, default='')
 
     # Test
-    parser.add_argument('--test_model', type=str, default=r'D:\projects\PycharmProjects\ConvIR-main\ConvIR-main\Image_desnowing\SRRSBest.pkl')
+    parser.add_argument('--test_model', type=str, default="")
     parser.add_argument('--save_image', type=bool, default=True, choices=[True, False])
 
     args = parser.parse_args()
@@ -60,13 +60,10 @@ if __name__ == '__main__':
     args.result_dir = os.path.join('results/', args.model_name, 'images', args.data)
     if not os.path.exists(args.model_save_dir):
         os.makedirs(args.model_save_dir)
-    command = 'cp ' + 'models/layers.py ' + args.model_save_dir
-    os.system(command)
-    command = 'cp ' + 'models/RFR.py ' + args.model_save_dir
-    os.system(command)
-    command = 'cp ' + 'train.py ' + args.model_save_dir
-    os.system(command)
-    command = 'cp ' + 'main.py ' + args.model_save_dir
-    os.system(command)
+    import shutil
+    shutil.copy('models/layers.py', args.model_save_dir)
+    shutil.copy('models/RFR.py', args.model_save_dir)
+    shutil.copy('train.py', args.model_save_dir)
+    shutil.copy('main.py', args.model_save_dir)
     print(args)
     main(args)
