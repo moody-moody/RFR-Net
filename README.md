@@ -150,7 +150,7 @@ This project is licensed under the MIT License. See the LICENSE file for details
 
 ## Results and Notes
 
-- ![RFR-Net Result on SOTS-Indoor、SOTS-Outdoor、DenseHaze、OHAZE、NHHAZE datasets](dehaze_result.png)
-- ![RFR-Net Result on Haze4K datasets](haze4k.png)
-- ![RFR-Net on CSD、Snow100K、SRRS datasets](desnow_result.png)
+- ![RFR-Net Result on SOTS-Indoor、SOTS-Outdoor、DenseHaze、OHAZE、NHHAZE datasets](SOTS.png)
+- ![RFR-Net Result on Haze4K datasets](Haze4K.png)
+- ![RFR-Net on CSD、Snow100K、SRRS datasets](Snow.png)
 
