@@ -35,9 +35,9 @@ if __name__ == '__main__':
 
     # Directories
     parser.add_argument('--model_name', default='RFR', type=str)
-    parser.add_argument('--data_dir', type=str, default=r'D:\projects\PycharmProjects\ConvIR-main\ConvIR-main\Dehazing\OTS\dataset')
+    parser.add_argument('--data_dir', type=str, default="")
     parser.add_argument('--mode', default='dense', choices=['train', 'dense'], type=str)
-    parser.add_argument('--type', default='base', choices=['base', 'large'], type=str)
+    parser.add_argument('--type', default='base', choices=['base'], type=str)
 
     # Train
     parser.add_argument('--batch_size', type=int, default=8)
@@ -52,7 +52,7 @@ if __name__ == '__main__':
 
 
     # Test
-    parser.add_argument('--test_model', type=str, default=r'D:\projects\PycharmProjects\ConvIR-main\ConvIR-main\Dehazing\OTS\Best.pkl')
+    parser.add_argument('--test_model', type=str, default="")
     parser.add_argument('--save_image', type=bool, default=True, choices=[True, False])
 
     args = parser.parse_args()
