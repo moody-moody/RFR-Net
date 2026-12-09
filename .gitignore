@@ -26,7 +26,6 @@ test_snow/
 *.h5
 *.ckpt
 
-
 # Logs & Results
 logs/
 runs/
